@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IceQueue — Support</title>
+<meta name="description" content="IceQueue plays the music for figure skating events from a folder you prepare. Help with setting up the music folder, program.txt and fields.txt.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--ink:#2b2622;--muted:#776d63;--paper:#faf7f1;--card:#fff;--line:#e4dcd0;--accent:#7a4b2a;--code:#f1ebe1}
+@media (prefers-color-scheme:dark){:root{--ink:#ece6dd;--muted:#a99d90;--paper:#1d1a17;--card:#26221e;--line:#3a342e;--accent:#d9a273;--code:#2f2a25}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:48px 16px 64px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+header img{width:64px;height:64px;border-radius:14px}
+h1{font-size:34px;margin:0;color:var(--accent);font-weight:normal}
+.sub{color:var(--muted);margin:2px 0 0}
+h2{font-size:22px;font-weight:normal;color:var(--accent);margin:36px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+p,li{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:22px}
+code,pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--code);border-radius:4px}
+code{padding:1px 5px}
+pre{padding:12px 14px;overflow-x:auto;margin:0 0 14px}
+a{color:var(--accent)}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>IceQueue</h1>
+      <p class="sub">Skating event music player — iPhone, iPad and Mac</p>
+    </div>
+  </header>
+
+  <p>IceQueue plays your music from a folder you prepare. Put the skaters' program
+  cuts in one folder, named with their place in the running order, and IceQueue lays
+  out the event from the filenames: groups, warmups and skating order. It doesn't
+  provide music; it plays the files you give it.</p>
+
+  <h2>Naming the music files</h2>
+  <p>Each filename starts with the group and the skater's place in it, then the
+  skater, song, coach and length, separated by <code> - </code>:</p>
+  <pre>01.00 - 3-minute warmup.mp3
+01.01 - Maya Chen - Defying Gravity - Dana - 1.30.mp3
+01.02 - Emma Brooks - Ocean Eyes - Dana - 1.38.m4a
+02.00 - 3-minute warmup.mp3
+02.01 - Owen Drake - Crazy Little Thing - Beth - 1.32.mp3</pre>
+  <ul>
+    <li><code>GG.00</code> is the group's warmup; <code>GG.01</code> is its first skater.</li>
+    <li>Group <code>00</code> is for something before the first warmup, such as an opening number.</li>
+    <li>The length is minutes and seconds, <code>1.30</code> for 1:30. IceQueue checks it against the real track.</li>
+    <li>MP3, M4A, WAV, AIFF, FLAC and movie files (MOV, MP4) all play.</li>
+  </ul>
+
+  <h2>A different filename layout: fields.txt</h2>
+  <p>If your files are named another way, put a <code>fields.txt</code> in the folder
+  listing the parts in order, for example:</p>
+  <pre>skater - song - group.position</pre>
+  <p>The parts IceQueue knows are <code>group.position</code>, <code>group</code>,
+  <code>position</code>, <code>skater</code>, <code>song</code>, <code>coach</code>,
+  <code>club</code>, <code>duration</code>, <code>note</code> and <code>skip</code>.</p>
+
+  <h2>The timetable: program.txt</h2>
+  <p>A <code>program.txt</code> in the folder gives the start times, so IceQueue can
+  show whether you're ahead or behind and when each group and the event will end:</p>
+  <pre>Date: Saturday, December 12, 2026
+3:40 PM   Group 0   Opening Number
+3:45 PM   Group 1   Snowflakes
+4:00 PM   Group 2   Icicles
+4:17 PM   Intermission
+4:30 PM   Group 3
+5:00 PM   End</pre>
+  <p>Any line that isn't a group or <code>End</code> is a break lasting until the next
+  line. Edits to program.txt show up while the event is open.</p>
+
+  <h2>Try it with a sample event</h2>
+  <p><a href="IceQueue-Sample-Event.zip">Download the sample event</a>: a small
+  show with an opening number and two groups, with fields.txt and program.txt. Unzip
+  it, then open the folder in IceQueue. The skaters are made up and every recording is
+  in the public domain (credits inside).</p>
+
+  <h2>Before the event</h2>
+  <ul>
+    <li>Open the folder once with a network connection. IceQueue copies the music onto
+    the device, so the event itself runs offline, even from Google Drive or Dropbox.</li>
+    <li>Look at <strong>Check Files</strong>: it lists files that won't play, lengths
+    that don't match the filename, long silences and loud or quiet tracks.</li>
+    <li>With a Bluetooth speaker, IceQueue plays a moment of silence before each track
+    so the speaker is awake for the first note.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Questions, problems or suggestions: <a href="mailto:popperbiz@gmail.com">popperbiz@gmail.com</a>.</p>
+  <p><a href="privacy/">Privacy policy</a></p>
+
+  <footer>IceQueue · © 2026 Rick Wilson</footer>
+</main>
+</body>
+</html>
