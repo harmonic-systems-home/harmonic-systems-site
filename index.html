@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harmonic Systems</title>
-<meta name="description" content="Wilson family history: postcards, family tree and photo albums.">
+<meta name="description" content="Wilson family history (postcards, family tree and photo albums) and the web apps Rick Wilson has made.">
 <meta name="google-site-verification" content="AxXZonNYpEZz8kjKS8jKxAgiFdS8uDU9iZzcnotG7XI">
 <link rel="icon" href="favicon.png">
 <style>
@@ -12,9 +12,13 @@
 @media (prefers-color-scheme:dark){:root{--ink:#ece6dd;--muted:#a99d90;--paper:#1d1a17;--card:#26221e;--line:#3a342e;--accent:#d9a273}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
-main{max-width:760px;margin:0 auto;padding:56px 16px 64px}
+main{max-width:860px;margin:0 auto;padding:56px 16px 64px}
 h1{font-size:36px;margin:0 0 4px;color:var(--accent);font-weight:normal;letter-spacing:.01em}
 .sub{color:var(--muted);margin:0 0 40px}
+section+section{margin-top:44px}
+.section-header{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.section-label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;white-space:nowrap;font-family:system-ui,-apple-system,sans-serif}
+.section-line{flex:1;height:1px;background:var(--line)}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .item{display:block;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:4px}
 .item>a{display:block;color:inherit;text-decoration:none}
@@ -23,13 +27,28 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .item span{color:var(--muted);font-size:15px}
 .item .extra{margin:8px 0 0;font-size:15px}
 .item .extra a{color:var(--accent)}
+/* App tiles: the Bridge Craftwork tile shape (thumbnail over name, text, tag
+   and button) in this site's colours. The whole tile is one link. */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--accent)}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:520/264;object-fit:cover;border-bottom:1px solid var(--line);background:var(--line)}
+.tile-body{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}
+.tile-name{font-size:19px;color:var(--accent);margin-bottom:4px}
+.tile-desc{color:var(--muted);font-size:15px;line-height:1.5}
+.tile-tag{align-self:flex-start;margin-top:10px;font:12px/1 system-ui,-apple-system,sans-serif;padding:5px 10px;border-radius:20px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.tile-open{margin-top:auto;padding-top:14px}
+.tile-open span{display:block;text-align:center;font:500 13px/1 system-ui,-apple-system,sans-serif;padding:9px 12px;border-radius:8px;background:var(--accent);color:var(--card)}
+.tile:hover .tile-open span{filter:brightness(1.12)}
 footer{margin-top:48px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
 <main>
   <h1>Harmonic Systems</h1>
-  <p class="sub">Wilson family history and photo albums</p>
+  <p class="sub">Wilson family history, and apps I have made</p>
+  <section>
+  <div class="section-header"><span class="section-label">Family history</span><span class="section-line"></span></div>
   <ul>
     <li class="item">
       <a href="postcards/"><strong>Postcards to Fred Wright, 1904–1918</strong><span>Postcards sent to Fred Wright, front and back, with transcriptions and a map of where they came from.</span></a>
@@ -39,6 +58,66 @@ footer{margin-top:48px;color:var(--muted);font-size:14px}
     <li class="item"><a href="ReunionWeb/WC_TOC.htm"><strong>Family History Cards</strong><span>Family group records with surname and person indexes (1997).</span></a></li>
     <li class="item"><a href="Family/index.html"><strong>Family Photo Albums</strong><span>Wilson family news and photos, 1998–2003.</span></a></li>
   </ul>
+  </section>
+  <section>
+  <div class="section-header"><span class="section-label">Apps</span><span class="section-line"></span></div>
+  <div class="tiles">
+    <a class="tile" href="https://harmonic-systems-home.github.io/Justin-s-Pool/">
+      <img src="apps/pool.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">Justin's Pool</div>
+        <div class="tile-desc">System map and operating guide for Justin's pool: valves, pump schedule, heater, maintenance and service visits.</div>
+        <span class="tile-tag">Pool controls</span>
+        <div class="tile-open"><span>Open</span></div>
+      </div>
+    </a>
+    <a class="tile" href="https://harmonic-systems-home.github.io/Bobs-3D-Print-Gallery/">
+      <img src="apps/gallery.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">Bob's 3D Prints</div>
+        <div class="tile-desc">Things Bob has printed on his Bambu Lab P2S, with photos, timelapses and model files to download.</div>
+        <span class="tile-tag">Photo gallery</span>
+        <div class="tile-open"><span>Open</span></div>
+      </div>
+    </a>
+    <a class="tile" href="https://harmonic-systems-home.github.io/lunar-observer/">
+      <img src="apps/lunar.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">Lunar Observer</div>
+        <div class="tile-desc">Planner and photo journal for the Astronomical League's Lunar, Lunar II and Lunar Evolution observing programs.</div>
+        <span class="tile-tag">Astronomy</span>
+        <div class="tile-open"><span>Open</span></div>
+      </div>
+    </a>
+    <a class="tile" href="https://harmonic-systems-home.github.io/lillian-shed-model/">
+      <img src="apps/shed.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">Backyard Shed</div>
+        <div class="tile-desc">Interactive 3D model of a shed as built. Peel it apart layer by layer, from shingles down to the piers, with the damage marked.</div>
+        <span class="tile-tag">3D model</span>
+        <div class="tile-open"><span>Open</span></div>
+      </div>
+    </a>
+    <a class="tile" href="https://harmonic-systems-home.github.io/lillian-shed-model/shade/">
+      <img src="apps/shade.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">Yard Shade Planner</div>
+        <div class="tile-desc">Pick a month and a time and watch the shadows move. Hang a shade sail and see where its shade falls each hour.</div>
+        <span class="tile-tag">3D planner</span>
+        <div class="tile-open"><span>Open</span></div>
+      </div>
+    </a>
+    <a class="tile" href="https://harmonic-systems-home.github.io/lillian-shed-model/david/">
+      <img src="apps/david.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">David's Shed</div>
+        <div class="tile-desc">Planning model for a shed not yet built. Change a wall length or the roof pitch and the framing follows.</div>
+        <span class="tile-tag">3D model</span>
+        <div class="tile-open"><span>Open</span></div>
+      </div>
+    </a>
+  </div>
+  </section>
   <footer>Rick Wilson</footer>
 </main>
 </body>
