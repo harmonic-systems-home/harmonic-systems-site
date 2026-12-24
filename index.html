@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harmonic Systems</title>
-<meta name="description" content="Wilson family history (postcards, family tree and photo albums) and the web apps Rick Wilson has made.">
+<meta name="description" content="Wilson family history (postcards, family tree and photo albums), and the web apps and App Store apps Rick Wilson has made.">
 <meta name="google-site-verification" content="AxXZonNYpEZz8kjKS8jKxAgiFdS8uDU9iZzcnotG7XI">
 <link rel="icon" href="favicon.png">
 <style>
@@ -40,6 +40,14 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .tile-open{margin-top:auto;padding-top:14px}
 .tile-open span{display:block;text-align:center;font:500 13px/1 system-ui,-apple-system,sans-serif;padding:9px 12px;border-radius:8px;background:var(--accent);color:var(--card)}
 .tile:hover .tile-open span{filter:brightness(1.12)}
+/* App Store tiles hold two links, so the tile itself is not one. */
+.tile-actions{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.tbtn{flex:1;text-align:center;font:500 13px/1 system-ui,-apple-system,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none}
+.tbtn-main{background:var(--accent);color:var(--card)}
+.tbtn-main:hover,.tbtn-main:focus-visible{filter:brightness(1.12)}
+.tbtn-ghost{color:var(--accent);border:1px solid var(--line)}
+.tbtn-ghost:hover,.tbtn-ghost:focus-visible{border-color:var(--accent)}
+div.tile:hover{border-color:var(--line)}
 footer{margin-top:48px;color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -60,7 +68,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px}
   </ul>
   </section>
   <section>
-  <div class="section-header"><span class="section-label">Apps</span><span class="section-line"></span></div>
+  <div class="section-header"><span class="section-label">Web apps</span><span class="section-line"></span></div>
   <div class="tiles">
     <a class="tile" href="https://harmonic-systems-home.github.io/Justin-s-Pool/">
       <img src="apps/pool.webp" alt="" width="520" height="264" loading="lazy">
@@ -116,6 +124,38 @@ footer{margin-top:48px;color:var(--muted);font-size:14px}
         <div class="tile-open"><span>Open</span></div>
       </div>
     </a>
+  </div>
+  </section>
+  <section>
+  <div class="section-header"><span class="section-label">On the App Store</span><span class="section-line"></span></div>
+  <div class="tiles">
+    <div class="tile">
+      <img src="apps/kennit.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">Kennit</div>
+        <div class="tile-desc">Learn people's names and actually remember them. Make a deck for a new team, a class, a club or a big family, and practise.</div>
+        <span class="tile-tag">iPhone · iPad · Mac</span>
+        <div class="tile-actions"><a class="tbtn tbtn-main" href="https://apps.apple.com/app/id6775224401">App Store</a><a class="tbtn tbtn-ghost" href="https://kennit.app/">Website</a></div>
+      </div>
+    </div>
+    <div class="tile">
+      <img src="apps/icequeue.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">IceQueue</div>
+        <div class="tile-desc">Music player for figure skating competitions. It lays out the event from a folder of program cuts: groups, warmups and skating order.</div>
+        <span class="tile-tag">Mac · iPad</span>
+        <div class="tile-actions"><a class="tbtn tbtn-main" href="https://apps.apple.com/app/id6835692918">App Store</a><a class="tbtn tbtn-ghost" href="icequeue/">Website</a></div>
+      </div>
+    </div>
+    <div class="tile">
+      <img src="apps/btlabel.webp" alt="" width="520" height="264" loading="lazy">
+      <div class="tile-body">
+        <div class="tile-name">BTLabel</div>
+        <div class="tile-desc">Design and print labels on a Brother P-touch PT-P300BT label printer over Bluetooth, right from your Mac.</div>
+        <span class="tile-tag">Mac</span>
+        <div class="tile-actions"><a class="tbtn tbtn-main" href="https://apps.apple.com/app/id6780239795">App Store</a><a class="tbtn tbtn-ghost" href="https://btlabel.org/">Website</a></div>
+      </div>
+    </div>
   </div>
   </section>
   <footer>Rick Wilson</footer>
